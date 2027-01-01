@@ -1,29 +1,10 @@
 /**
- * Everything Ben still needs to fill in lives here.
- * Any value still wrapped in [SQUARE BRACKETS] is shown on the site as a visible placeholder.
+ * Published sources for every fact on the site.
+ * Citation numbers follow this list order, so new sources should be added at the end.
  */
-export const site = {
-  name: "Jean Nelson Aka Hall",
-  short: "Jean Nelson Hall",
-  url: "[SITE URL]",
-  maker: "Benedict Frimpong Boateng",
-  // Digits only with country code, for example 233XXXXXXXXX. Left as a placeholder until Ben says which number to publish.
-  whatsapp: "[WHATSAPP NUMBER]",
-  email: "[CONTACT EMAIL]",
-  hallOfficePhone: "[HALL OFFICE PHONE]",
-  portersPhone: "[PORTERS' LODGE PHONE]",
-  hallMaster: "[CURRENT HALL MASTER]",
-  seniorTutor: "[CURRENT SENIOR TUTOR]",
-  hallWeekDates: "[HALL WEEK DATES]",
-  fees: "GH₵ 3,500 a semester for local undergraduates and GH₵ 7,000 for local graduate students (2025/26)",
-  benMemory: "[BEN'S MEMORY]",
-  benYears: "[BEN'S YEARS IN HALL]",
-} as const
 
-export const isPlaceholder = (v: string) => v.startsWith("[") && v.endsWith("]")
-
-export const disclaimer =
-  "An unofficial site made by a former resident. Not affiliated with the University of Ghana or the hall administration."
+/** One numbered source on the Sources page. */
+export type Source = { id: string; title: string; publisher: string; date: string; href: string }
 
 /** Official places to send people. We link out; we never copy or imitate them. */
 export const official = {
@@ -36,8 +17,7 @@ export const official = {
   },
 }
 
-export type Source = { id: string; title: string; publisher: string; date: string; href: string }
-
+/** The numbered source list. Ids are what Cite uses; the array order is the printed number. */
 export const sources: Source[] = [
   {
     id: "cloth",
@@ -130,15 +110,4 @@ export const sources: Source[] = [
     date: "2020/21 edition",
     href: "https://lawlibrary.ug.edu.gh/node/280",
   },
-]
-
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/#walk", label: "Walk through" },
-  { href: "/hall/", label: "The hall" },
-  { href: "/life/", label: "Life" },
-  { href: "/rooms/", label: "Rooms" },
-  { href: "/map/", label: "Map" },
-  { href: "/memories/", label: "Memories" },
-  { href: "/faq/", label: "FAQ" },
 ]

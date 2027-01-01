@@ -1,4 +1,11 @@
-/** The site's own mark: a fine ring with the initials JN. Not the hall's crest. */
+/**
+ * The site's own mark: a fine ring with the initials JN.
+ * This is not the hall's crest.
+ */
+
+/**
+ * Decorative monogram used in the header and footer.
+ */
 export function Flame({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} aria-hidden="true">

@@ -1,12 +1,19 @@
+/**
+ * Privacy page: the site collects nothing, and share buttons open the visitor's own apps.
+ */
+
 import type { Metadata } from "next"
 import { PageHead, Ph, Section } from "@/components/ui"
-import { site } from "@/lib/site"
+import { site } from "@/content/site"
 
 export const metadata: Metadata = {
   title: "Privacy",
   description: "This site has no cookies, no tracking and no forms.",
 }
 
+/**
+ * Explain what the site does and does not collect.
+ */
 export default function PrivacyPage() {
   return (
     <>

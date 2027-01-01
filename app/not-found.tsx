@@ -1,6 +1,13 @@
+/**
+ * 404 page for unknown URLs.
+ */
+
 import Link from "next/link"
 import { PageHead } from "@/components/ui"
 
+/**
+ * Tell the visitor the page is missing and send them home.
+ */
 export default function NotFound() {
   return (
     <>

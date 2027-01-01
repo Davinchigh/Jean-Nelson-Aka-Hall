@@ -1,20 +1,20 @@
+/**
+ * Hall history page: how the hall started, a timeline, and the namesake.
+ */
+
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Callout, Cite, PageHead, Section } from "@/components/ui"
+import { timeline } from "@/content/hall"
 
 export const metadata: Metadata = {
   title: "The hall and its namesake",
   description: "How Jean Nelson Aka Hall came to be, and who Dr. Jean Nelson Aka was.",
 }
 
-const timeline = [
-  { when: "8 July 2011", what: "Then Vice-Chancellor Prof. Ernest Aryeetey inaugurates the hall.", cite: "cloth" },
-  { when: "2011/12", what: "The first students move in.", cite: "cloth" },
-  { when: "10 October 2014", what: "The hall cloth is launched during Hall Week.", cite: "cloth" },
-  { when: "August 2016", what: "The local MP donates 50 ceiling fans to the hall.", cite: "fans" },
-  { when: "July 2024", what: "The Rose Aka Conference Room opens, followed by a memorial lecture.", cite: "rose" },
-]
-
+/**
+ * Render the sourced history of the hall.
+ */
 export default function HallPage() {
   return (
     <>
@@ -46,13 +46,13 @@ export default function HallPage() {
           Timeline
         </h2>
         <ol className="mt-6 max-w-2xl border-l border-line pl-8">
-          {timeline.map((t) => (
-            <li key={t.when} className="relative pb-6 last:pb-0">
+          {timeline.map((item) => (
+            <li key={item.when} className="relative pb-6 last:pb-0">
               <span className="absolute -left-[2.4rem] top-2.5 h-3 w-3 rounded-full border-2 border-paper bg-lamp-deep" aria-hidden="true" />
-              <p className="font-bold">{t.when}</p>
+              <p className="font-bold">{item.when}</p>
               <p className="text-ink-muted">
-                {t.what}
-                <Cite id={t.cite} />
+                {item.what}
+                <Cite id={item.cite} />
               </p>
             </li>
           ))}

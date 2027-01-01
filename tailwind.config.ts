@@ -1,12 +1,14 @@
-import type { Config } from "tailwindcss"
-
 /**
+ * Tailwind theme for the hall site.
  * Editorial, light and quiet. One restrained accent (lamplight brass) carries the "Light in Darkness" motto.
  * These are this site's own colours, not official hall colours.
  * Token names are kept from the first version so every page picks up the new look.
  */
+
+import type { Config } from "tailwindcss"
+
 const config: Config = {
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.ts"],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.ts", "./hooks/**/*.{ts,tsx}", "./content/**/*.ts"],
   theme: {
     extend: {
       colors: {

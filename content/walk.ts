@@ -1,7 +1,9 @@
 /**
- * The scroll walk-through. Every stop says only what a published source says (cite ids point at lib/site.ts),
+ * The scroll walk-through. Every stop says only what a published source says (cite ids point at content/sources.ts),
  * and the 3D model is a clay sketch, not a survey: block shapes, the room layout and the stage are illustrative.
  */
+
+/** One captioned stop on the 3D walk and in the text fallback. */
 export type Stop = {
   id: string
   tick: string
@@ -12,6 +14,7 @@ export type Stop = {
   illustrative?: string
 }
 
+/** The six stops, in camera order. */
 export const stops: Stop[] = [
   {
     id: "arrive",

@@ -1,20 +1,26 @@
+/**
+ * Memories page: Ben's placeholder story, share buttons, and the ground rules.
+ */
+
 import type { Metadata } from "next"
 import { Callout, PageHead, Ph, Section } from "@/components/ui"
-import { isPlaceholder, site } from "@/lib/site"
+import { memoryPrompt } from "@/content/memories"
+import { site } from "@/content/site"
+import { isPlaceholder } from "@/lib/placeholders"
 
 export const metadata: Metadata = {
   title: "Alumni memories",
   description: "Stories from former residents of Jean Nelson Aka Hall, and how to share yours.",
 }
 
-const prompt =
-  "Hi! I'm a former resident of Jean Nelson Aka Hall and I'd like to share a memory for the site.\n\nMy name (or how I'd like to be credited):\nYears in hall:\nMy memory:\n\nI'm happy for this to be published on the unofficial hall site: yes / no"
-
+/**
+ * Invite former residents to share a story by WhatsApp or email.
+ */
 export default function MemoriesPage() {
   const waReady = !isPlaceholder(site.whatsapp)
   const mailReady = !isPlaceholder(site.email)
-  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(prompt)}`
-  const mail = `mailto:${site.email}?subject=${encodeURIComponent("My Jean Nelson Aka Hall memory")}&body=${encodeURIComponent(prompt)}`
+  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(memoryPrompt)}`
+  const mail = `mailto:${site.email}?subject=${encodeURIComponent("My Jean Nelson Aka Hall memory")}&body=${encodeURIComponent(memoryPrompt)}`
 
   return (
     <>

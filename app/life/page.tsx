@@ -1,41 +1,20 @@
+/**
+ * Life in hall: traditions, facilities, and the people who run the hall.
+ */
+
 import type { Metadata } from "next"
 import { Callout, Cite, PageHead, Ph, Section } from "@/components/ui"
-import { site } from "@/lib/site"
+import { facilities, traditions } from "@/content/life"
+import { site } from "@/content/site"
 
 export const metadata: Metadata = {
   title: "Life in the hall",
   description: "The Royals, Hall Week, basketball, the hall cloth and the facilities at Jean Nelson Aka Hall.",
 }
 
-const traditions: { title: string; body: string; cite: string; cite2?: string }[] = [
-  {
-    title: "We're the Royals",
-    body: "Residents of Jean Nelson Aka Hall are called Royals, and see themselves as leaders in campus social life.",
-    cite: "halls",
-  },
-  {
-    title: "Basketball",
-    body: "The hall is known for its basketball team. If you play, you'll find people to play with.",
-    cite: "halls",
-  },
-  {
-    title: "Hall Week",
-    body: "The hall celebrates Hall Week. The hall cloth was launched during Hall Week in October 2014.",
-    cite: "cloth",
-  },
-  {
-    title: "The hall cloth",
-    body: "The hall has its own cloth, approved by the University. It was the first of the four new halls to have both its logo and hall cloth approved.",
-    cite: "cloth",
-  },
-  {
-    title: "The JCR",
-    body: "The Junior Common Room (JCR) is the students' own body. It has driven real improvements, like putting ceiling fans in all rooms and opening the Rose Aka Conference Room in 2024.",
-    cite: "cloth",
-    cite2: "rose",
-  },
-]
-
+/**
+ * Render hall life from the sourced lists in content/life.ts.
+ */
 export default function LifePage() {
   return (
     <>
@@ -50,13 +29,13 @@ export default function LifePage() {
           Traditions
         </h2>
         <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {traditions.map((t) => (
-            <li key={t.title} className="reveal rounded-2xl border border-line bg-white p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,17,21,0.35)]">
-              <h3 className="text-2xl">{t.title}</h3>
+          {traditions.map((tradition) => (
+            <li key={tradition.title} className="reveal rounded-2xl border border-line bg-white p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,17,21,0.35)]">
+              <h3 className="text-2xl">{tradition.title}</h3>
               <p className="mt-3 text-ink-muted">
-                {t.body}
-                <Cite id={t.cite} />
-                {t.cite2 ? <Cite id={t.cite2} /> : null}
+                {tradition.body}
+                <Cite id={tradition.cite} />
+                {tradition.cite2 ? <Cite id={tradition.cite2} /> : null}
               </p>
             </li>
           ))}
@@ -74,15 +53,15 @@ export default function LifePage() {
             <h2 id="fac-h" className="mt-5 text-4xl sm:text-5xl">Facilities</h2>
           </div>
           <dl className="reveal grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2">
-            {[
-              ["430", "self-contained rooms", <Cite key="a" id="cloth" />],
-              ["Fans", "ceiling fans in the rooms, installed by the JCR, with more donated in 2016", <><Cite id="cloth" /><Cite id="fans" /></>],
-              ["~100", "seats in the Rose Aka Conference Room, air-conditioned, with a 65-inch screen", <Cite key="c" id="rose" />],
-              ["Green", "rainwater harvesting and biogas, built into the four new halls", <Cite key="d" id="graphic2013" />],
-            ].map(([k, v, c], i) => (
-              <div key={i} className="bg-night p-7 sm:p-8">
-                <dt className="font-display text-4xl text-mist">{k}</dt>
-                <dd className="mt-3 text-mist-muted">{v}{c}</dd>
+            {facilities.map((facility) => (
+              <div key={facility.value} className="bg-night p-7 sm:p-8">
+                <dt className="font-display text-4xl text-mist">{facility.value}</dt>
+                <dd className="mt-3 text-mist-muted">
+                  {facility.label}
+                  {facility.cites.map((cite) => (
+                    <Cite key={cite} id={cite} />
+                  ))}
+                </dd>
               </div>
             ))}
           </dl>
