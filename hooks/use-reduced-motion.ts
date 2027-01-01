@@ -5,20 +5,31 @@
 
 "use client"
 
-import { useEffect, useState } from "react"
+import { useSyncExternalStore } from "react"
+
+const QUERY = "(prefers-reduced-motion: reduce)"
+
+/** Subscribe to changes in the reduced-motion media query. */
+function subscribe(onStoreChange: () => void) {
+  const media = window.matchMedia(QUERY)
+  media.addEventListener("change", onStoreChange)
+  return () => media.removeEventListener("change", onStoreChange)
+}
+
+/** Current reduced-motion preference in the browser. */
+function getSnapshot() {
+  return window.matchMedia(QUERY).matches
+}
+
+/** Server render assumes motion is allowed; the client snapshot updates after hydration. */
+function getServerSnapshot() {
+  return false
+}
 
 /**
  * True when the visitor has asked the system to reduce motion.
  * Starts false on the server, then updates after mount.
  */
 export function useReducedMotion() {
-  const [reduced, setReduced] = useState(false)
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
-    setReduced(media.matches)
-    const onChange = () => setReduced(media.matches)
-    media.addEventListener("change", onChange)
-    return () => media.removeEventListener("change", onChange)
-  }, [])
-  return reduced
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }

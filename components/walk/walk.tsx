@@ -36,8 +36,9 @@ export function Walk() {
       }
     })()
     if (reduce || !gl) {
-      setMode("text")
-      return
+      // Defer the fallback so this effect only talks to the browser, then updates React.
+      const frame = requestAnimationFrame(() => setMode("text"))
+      return () => cancelAnimationFrame(frame)
     }
     let disposed = false
     let frame = 0
