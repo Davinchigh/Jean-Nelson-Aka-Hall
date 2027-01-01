@@ -1,10 +1,10 @@
-import * as THREE from "three"
-
 /**
  * A clay model of the hall, built from boxes in code (no downloaded models, no photos).
  * Block shapes and placements are illustrative. The camera rides a CatmullRom path; a second curve says where it looks.
  * Time of day moves from dusk to night as you go, and the windows light up: "Light in darkness".
  */
+
+import * as THREE from "three"
 
 const CLAY = 0xf6f3ee
 const CLAY_DARK = 0xe4dfd6
@@ -17,7 +17,7 @@ export type WalkScene = {
   stopT: number[]
 }
 
-// Camera path and where it looks. Indices marked as stops line up with lib/walk.ts.
+// Camera path and where it looks. Indices marked as stops line up with content/walk.ts.
 const PATH: { at: [number, number, number]; look: [number, number, number]; stop?: number }[] = [
   { at: [0, 2.2, 56], look: [0, 5, 18], stop: 0 },
   { at: [0, 1.7, 30], look: [0, 2, 10] },
@@ -32,6 +32,10 @@ const PATH: { at: [number, number, number]; look: [number, number, number]; stop
   { at: [34, 40, 44], look: [0, 0, -2], stop: 5 },
 ]
 
+/**
+ * Build the clay hall on a canvas and return the controls the walk page uses.
+ * `small` lowers pixel ratio and turns shadows off on narrow screens.
+ */
 export function createWalkScene(canvas: HTMLCanvasElement, opts: { small: boolean }): WalkScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.small, powerPreference: "high-performance" })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.small ? 1.5 : 1.75))
@@ -66,6 +70,7 @@ export function createWalkScene(canvas: HTMLCanvasElement, opts: { small: boolea
   const fabric = new THREE.MeshStandardMaterial({ color: 0xb9b2a6, roughness: 1 })
   const disposables: { dispose: () => void }[] = [clay, clayDark, glass, lit, wood, fabric]
 
+  /** Add one clay box to the scene and remember its geometry so dispose can free it. */
   const box = (w: number, h: number, d: number, mat: THREE.Material, x: number, y: number, z: number, cast = true) => {
     const g = new THREE.BoxGeometry(w, h, d)
     disposables.push(g)
@@ -88,7 +93,10 @@ export function createWalkScene(canvas: HTMLCanvasElement, opts: { small: boolea
   const STOREYS = 4
   const windows: THREE.Vector3[] = []
   const windowRot: number[] = []
-  // gap: a ground-floor opening along an x-facing block (z0..z1), so the camera can walk into a room.
+  /**
+   * Build one wing of rooms, with windows on both long faces.
+   * `gap` is a ground-floor opening along an x-facing block (z0..z1), so the camera can walk into a room.
+   */
   const block = (cx: number, cz: number, w: number, d: number, face: "x+" | "x-" | "z+" | "z-", gap?: [number, number]) => {
     if (gap) {
       const z0 = cz - d / 2
@@ -282,6 +290,7 @@ export function createWalkScene(canvas: HTMLCanvasElement, opts: { small: boolea
   const bg = new THREE.Color()
   let last = performance.now()
 
+  /** Place the camera at progress `p`, apply the Look yaw, light the night, and draw one frame. */
   const render = (p: number, yaw: number) => {
     const now = performance.now()
     const dt = Math.min(0.05, (now - last) / 1000)
@@ -316,6 +325,7 @@ export function createWalkScene(canvas: HTMLCanvasElement, opts: { small: boolea
     return { x: camera.position.x, z: camera.position.z }
   }
 
+  /** Match the renderer and camera to the canvas size. Narrow screens get a wider field of view. */
   const resize = (w: number, h: number) => {
     renderer.setSize(w, h, false)
     camera.aspect = w / h
@@ -323,6 +333,7 @@ export function createWalkScene(canvas: HTMLCanvasElement, opts: { small: boolea
     camera.updateProjectionMatrix()
   }
 
+  /** Free GPU resources when the visitor leaves the walk. */
   const dispose = () => {
     disposables.forEach((d) => d.dispose())
     winMesh.dispose()
