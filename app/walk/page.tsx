@@ -1,3 +1,7 @@
+/**
+ * 3D walk-through page. The canvas and text fallback live in components/walk.
+ */
+
 import type { Metadata } from "next"
 import { PageHead } from "@/components/ui"
 import { Walk } from "@/components/walk/walk"
@@ -7,6 +11,9 @@ export const metadata: Metadata = {
   description: "Scroll through a clay model of Jean Nelson Aka Hall: the way in, the namesake, a room, Hall Week and the conference room.",
 }
 
+/**
+ * Introduce the clay model, then mount the walk.
+ */
 export default function WalkPage() {
   return (
     <>

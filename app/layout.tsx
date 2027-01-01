@@ -1,6 +1,12 @@
+/**
+ * Root layout: metadata, skip link, unofficial banner, header, and footer.
+ */
+
 import type { Metadata, Viewport } from "next"
 import "./globals.css"
-import { Banner, Footer, Header } from "@/components/chrome"
+import { Banner } from "@/components/layout/banner"
+import { Footer } from "@/components/layout/footer"
+import { Header } from "@/components/layout/header"
 
 const description =
   "An unofficial, fan-made guide to Jean Nelson Aka Hall at the University of Ghana, Legon. History, hall life, rooms and memories, made by a former resident."
@@ -15,6 +21,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#FAF9F6" }
 
+/**
+ * Wrap every page in the shared chrome.
+ */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GH">

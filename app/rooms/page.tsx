@@ -1,31 +1,21 @@
+/**
+ * Rooms page: the official allocation process, scam warning, and what the rooms are like.
+ */
+
 import type { Metadata } from "next"
 import { Callout, Cite, Ext, PageHead, Section } from "@/components/ui"
-import { official, site } from "@/lib/site"
+import { roomSteps } from "@/content/rooms"
+import { site } from "@/content/site"
+import { official } from "@/content/sources"
 
 export const metadata: Metadata = {
   title: "Rooms and how to get one",
   description: "How on-campus accommodation works at the University of Ghana, and where to apply officially.",
 }
 
-const steps = [
-  {
-    title: "Complete your academic registration",
-    body: "The University asks freshers to finish academic registration first. Check the fees you must pay before you can register.",
-  },
-  {
-    title: "Opt in on the official portal",
-    body: "For the 2025/26 intake, Level 100 students who wanted a bed had to opt in on the STS portal before a deadline.",
-  },
-  {
-    title: "Wait for the allocation",
-    body: "UG allocated available beds to freshers through an open, random draw under its \"In-Out-Out-Out\" residence policy.",
-  },
-  {
-    title: "Have a plan B",
-    body: "Accommodation is not guaranteed with admission. If you don't get a bed, you'll need to arrange your own place to stay.",
-  },
-]
-
+/**
+ * Explain how beds are allocated and send people to the University's own systems.
+ */
 export default function RoomsPage() {
   return (
     <>
@@ -50,15 +40,15 @@ export default function RoomsPage() {
           How it worked for freshers in 2025/26
         </h2>
         <ol className="mt-8 grid gap-5 md:grid-cols-2">
-          {steps.map((s, i) => (
-            <li key={s.title} className="flex gap-4 reveal rounded-2xl border border-line bg-white p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,17,21,0.35)]">
+          {roomSteps.map((step, index) => (
+            <li key={step.title} className="flex gap-4 reveal rounded-2xl border border-line bg-white p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_24px_50px_-30px_rgba(15,17,21,0.35)]">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/15 font-display text-lg text-lamp-deep" aria-hidden="true">
-                {i + 1}
+                {index + 1}
               </span>
               <div>
-                <h3 className="text-xl">{s.title}</h3>
+                <h3 className="text-xl">{step.title}</h3>
                 <p className="mt-2 text-ink-muted">
-                  {s.body}
+                  {step.body}
                   <Cite id="alloc" />
                 </p>
               </div>
@@ -75,10 +65,10 @@ export default function RoomsPage() {
           <h2 className="text-3xl sm:text-4xl">Official links</h2>
           <p className="mt-3 max-w-prose text-mist-muted">These take you off this site to the University's own pages.</p>
           <ul className="mt-6 space-y-3 text-lg">
-            {[official.sts, official.aad, official.ug, official.allocationNotice].map((l) => (
-              <li key={l.href}>
-                <Ext href={l.href} night>
-                  {l.label}
+            {[official.sts, official.aad, official.ug, official.allocationNotice].map((link) => (
+              <li key={link.href}>
+                <Ext href={link.href} night>
+                  {link.label}
                 </Ext>
               </li>
             ))}

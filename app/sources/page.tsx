@@ -1,12 +1,21 @@
+/**
+ * Sources and credits. The numbered list is the same one citations point at.
+ */
+
 import type { Metadata } from "next"
 import { Callout, Ext, PageHead, Ph, Section } from "@/components/ui"
-import { site, sources } from "@/lib/site"
+import { site } from "@/content/site"
+import { sources } from "@/content/sources"
+import { credits, unconfirmed } from "@/content/sources-page"
 
 export const metadata: Metadata = {
   title: "Sources and credits",
   description: "Where every fact on this site comes from, plus image and font credits.",
 }
 
+/**
+ * List every source, the gaps, and the credits.
+ */
 export default function SourcesPage() {
   return (
     <>
@@ -21,13 +30,13 @@ export default function SourcesPage() {
           Sources
         </h2>
         <ol className="mt-6 max-w-3xl space-y-4">
-          {sources.map((s, i) => (
-            <li key={s.id} id={`src-${s.id}`} className="scroll-mt-28 rounded-2xl border border-ink/10 bg-white p-5">
+          {sources.map((source, index) => (
+            <li key={source.id} id={`src-${source.id}`} className="scroll-mt-28 rounded-2xl border border-ink/10 bg-white p-5">
               <p className="text-sm font-bold text-ink-muted">
-                [{i + 1}] {s.publisher}, {s.date}
+                [{index + 1}] {source.publisher}, {source.date}
               </p>
               <p className="mt-1">
-                <Ext href={s.href}>{s.title}</Ext>
+                <Ext href={source.href}>{source.title}</Ext>
               </p>
             </li>
           ))}
@@ -39,20 +48,17 @@ export default function SourcesPage() {
           We left these out because we couldn't verify them from a reliable source. If you can help, please get in touch.
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-5">
-          <li>The hall's official colours and the design of the hall cloth and logo.</li>
-          <li>Dr. Jean Nelson Aka's dates, his course at Legon and his years at Ecobank.</li>
-          <li>The current Hall Master, Senior Tutor, and office and porters' phone numbers.</li>
-          <li>Current fees and room types, including for postgraduates.</li>
-          <li>This year's Hall Week dates, block names and facilities like the canteen or shop.</li>
-          <li>An older online encyclopedia copy mentions an emblem, the JCR's founding date and a JCR colour. We couldn't confirm these anywhere else, so we don't repeat them.</li>
+          {unconfirmed.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </Section>
 
       <Section title="Credits" id="credits">
         <ul className="list-disc space-y-2 pl-5">
-          <li>The map sketch and the JN monogram are original graphics made for this site. The monogram is not the hall&apos;s crest.</li>
-          <li>Fonts: Newsreader (Production Type) and Inter (Rasmus Andersson), both under the SIL Open Font Licence.</li>
-          <li>No University of Ghana or hall logos, crests or photos are used.</li>
+          {credits.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
         <div className="mt-6">
           <Callout title="Corrections">
